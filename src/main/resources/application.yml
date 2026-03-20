@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: class-pets-admin-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/class_points?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0.0.1
+    locations: classpath:db/migration
+    table: flyway_schema_history_admin
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+admin:
+  jwt-secret: ${ADMIN_JWT_SECRET:replace-with-a-strong-admin-jwt-secret-at-least-32-bytes}
+  jwt-expiration-ms: ${ADMIN_JWT_EXPIRATION_MS:43200000}
+  ip-whitelist: ${ADMIN_IP_WHITELIST:}
+  init-username: ${ADMIN_INIT_USERNAME:admin}
+  init-password: ${ADMIN_INIT_PASSWORD:zhang200014}
